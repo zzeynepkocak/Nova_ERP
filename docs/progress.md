@@ -1,0 +1,25 @@
+# İlerleme ve görev listesi
+
+- [x] Ortam denetimi, proje klasörü ve öncelik sırası.
+- [x] Odoo 18 birincil kaynaklarının incelenmesi, Compose, modül kurulum ve veri tohumlama betikleri.
+- [x] Siparişten teslimata aşama betikleri, kabul sorguları, yedek ve izole geri yükleme betikleri.
+- [x] Bash, Python ve Compose statik doğrulaması.
+- [x] PDF, DOCX, 14 slaytlık PPTX, demo kılavuzu ve mevcut çıktıların arşivi.
+- [x] Docker erişimi sağlandığında imajları çek, veritabanı ve modülleri kur, HTTP ve PostgreSQL'i doğrula.
+- [x] Simülasyonu aşamalar halinde çalıştır, gerçek ekran görüntülerini kaydet ve tekrar çalıştırma davranışını doğrula.
+- [x] Yedeği üret, izole geri yüklemeyi çalıştır ve kabul sonuçlarını kaydet.
+- [x] Canlı kayıt kimliklerini ve ekran görüntülerini rapor, sunum ve teslim arşivine işle.
+
+Ortam kontrolünde Compose v5.4.0 ve 841 GB kullanılabilir disk görüldü. 8069 için `ss` netlink erişimi engellendi. /proc/net/tcp okumasında IPv4 8069 satırı görülmedi. Docker Desktop ve sistem Docker soketi bu oturumda erişim reddetti. Terminalde GitHub DNS çözümlemesi de başarısız oldu. Birincil Odoo kaynakları web aracıyla incelendi.
+
+30 Kasım 2026 yeniden kontrolde kullanıcı terminalindeki `desktop-linux` çıktısında yalnızca tablo başlıkları görüldü. Codex ortamında iki Docker bağlamı da erişimi reddetti ve 8069 üzerinden Odoo bağlantısı kurulamadı. Statik kontroller geçti. Canlı simülasyon, ekran görüntüleri ve izole geri yükleme açık kaldı.
+
+30 Kasım 2026 devam oturumunda `docker compose ps -a` önce Desktop soketinde izin reddi verdi. Onaylı tekrar, PostgreSQL'i sağlıklı ve Odoo'yu sağlıksız gösterdi. Onaylı `docker --context default compose ps -a` çıktısında Nova servisi yoktu. Etkin Desktop projesinde Odoo HTTP 500 veriyor ve temel Odoo tablosu `ir_module_module` bulunmuyordu. Odoo durdurularak kurulum mevcut Nova projesinde başlatıldı.
+
+Modül kurulumu tamamlandı. Odoo ve PostgreSQL sağlıklı, Odoo giriş isteği başarılı ve PostgreSQL bağlantı sorgusu `nova_mobilya` döndürdü. İlk teklif denemesindeki para birimi kabul hatası açık TRY fiyat listesiyle giderildi.
+
+Kurulum ve kabul tamamlandı. Odoo ve PostgreSQL sağlıklı, Odoo HTTP 200. İlk simülasyon teklif, onay, üretim ve sevkiyat aşamalarında duraklatıldı. Chromium ile 18 gerçek ekran alındı. Tekrar çalıştırma aynı kayıtları ve stok miktarlarını korudu. Yedek `nova-restore-20261130131553460164633` bileşenlerinde geri yüklendi ve ORM kabulü tekrar geçti.
+
+CRM 1 | Satış S00002 | Üretim WH/MO/00001 | Sevkiyat WH/OUT/00001. Model kimlikleri: CRM 1, satış 2, üretim 1, sevkiyat 2.
+
+Canlı sonuçlar ve ekranlar PDF, DOCX, 14 slaytlık PPTX ve teslim arşivine işlendi.
