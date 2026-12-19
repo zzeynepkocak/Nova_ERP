@@ -37,3 +37,18 @@ Beklemesiz simülasyon için `./scripts/run_workflow.sh` kullanın. Mevcut senar
 - [Ekran görüntüsü adımları](docs/screenshots.md), [canlı demo ve sorular](docs/live_demo.md)
 - [Uygunluk tablosu](docs/compliance.md), [kabul sonuçları](docs/test_results.md) ve [ilerleme](docs/progress.md)
 - [Rapor PDF](rapor/Nova-Mobilya-ERP.pdf), [düzenlenebilir rapor DOCX](rapor/Nova-Mobilya-ERP.docx) ve [14 slaytlık PPTX](sunum/Nova-Mobilya-ERP.pptx)
+
+## İş Paketi 1: Sistem Yönetimi ve İnsan Kaynakları (19 Aralık 2026)
+
+Birinci kişi için şirket, altı departman, on çalışan, on ayrı iş kullanıcısı ve göreve uygun standart Odoo uygulama gruplarını yöneten bağımsız kurulum eklenmiştir. Mevcut proje dizininde, .env ve volume'ları koruyarak:
+
+```bash
+python3 tests/test_person1_static.py
+./scripts/setup_person1.sh
+./tests/acceptance_person1.sh
+./scripts/backup.sh
+backup=$(ls -t backups/nova-*.tar.gz | head -n 1)
+./scripts/restore.sh "$backup" system
+```
+
+Ayrıntılar: [İş Paketi 1 teknik kılavuzu](docs/person1.md) ve [İş Paketi 1 raporu](rapor/Is_Paketi_1_Raporu.pdf). Yeni iş kullanıcıları yalnızca yerel demo ortamı içindir. .nova-users.json dosyası gizlidir; tekrar kurulum bu dosyadaki parolaları uygular. Yeni canlı testler Docker'lı hedef ortamda yapılmalıdır; önceki PDF/DOCX, sunum ve iki teslim tar.gz dosyası 30 Kasım döneminin arşividir ve yeni iş paketi değişikliklerini içermez.

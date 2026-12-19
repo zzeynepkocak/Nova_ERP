@@ -1,0 +1,12 @@
+[
+  {"employee":"Ahmet Yılmaz","login":"ahmet.yilmaz@novamobilya.example","role":"Genel Müdür","groups":["hr.group_hr_manager","mrp.group_mrp_manager","stock.group_stock_manager","purchase.group_purchase_manager","sales_team.group_sale_manager"],"allow":["hr.employee","mrp.production","stock.picking","purchase.order","sale.order"],"deny":[]},
+  {"employee":"Elif Kaya","login":"elif.kaya@novamobilya.example","role":"İK Yöneticisi","groups":["hr.group_hr_manager"],"allow":["hr.employee"],"deny":["sale.order","mrp.production","purchase.order"]},
+  {"employee":"Mehmet Demir","login":"mehmet.demir@novamobilya.example","role":"Üretim Yöneticisi","groups":["mrp.group_mrp_manager"],"allow":["mrp.production"],"deny":["hr.employee","sale.order"]},
+  {"employee":"Ayşe Çelik","login":"ayse.celik@novamobilya.example","role":"Satış Yöneticisi","groups":["sales_team.group_sale_manager"],"allow":["crm.lead","sale.order"],"deny":["hr.employee","mrp.production","purchase.order"]},
+  {"employee":"Burak Şahin","login":"burak.sahin@novamobilya.example","role":"Depo Yöneticisi","groups":["stock.group_stock_manager"],"allow":["stock.picking"],"deny":["hr.employee","sale.order"]},
+  {"employee":"Deniz Aydın","login":"deniz.aydin@novamobilya.example","role":"Satın Alma Kullanıcısı","groups":["purchase.group_purchase_user"],"allow":["purchase.order"],"deny":["hr.employee","sale.order"]},
+  {"employee":"Can Arslan","login":"can.arslan@novamobilya.example","role":"Üretim Kullanıcısı","groups":["mrp.group_mrp_user"],"allow":["mrp.production"],"deny":["hr.employee","sale.order"]},
+  {"employee":"Ece Koç","login":"ece.koc@novamobilya.example","role":"Üretim Kullanıcısı","groups":["mrp.group_mrp_user"],"allow":["mrp.production"],"deny":["hr.employee","sale.order"]},
+  {"employee":"Mert Özkan","login":"mert.ozkan@novamobilya.example","role":"Depo Kullanıcısı","groups":["stock.group_stock_user"],"allow":["stock.picking"],"deny":["hr.employee","sale.order"]},
+  {"employee":"Selin Yıldız","login":"selin.yildiz@novamobilya.example","role":"Satış Kullanıcısı (kendi belgeleri)","groups":["sales_team.group_sale_salesman"],"allow":["crm.lead","sale.order"],"deny":["hr.employee","mrp.production","purchase.order"]}
+]

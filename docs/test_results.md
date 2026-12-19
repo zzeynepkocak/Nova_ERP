@@ -34,3 +34,21 @@
 CRM 1 | Satış S00002 | Üretim WH/MO/00001 | Sevkiyat WH/OUT/00001. Model kimlikleri: CRM 1, satış 2, üretim 1, sevkiyat 2.
 
 İlk denemede Docker Desktop soketi izin reddetti. Onaylı erişimle Desktop projesi doğrulandı. Varsayılan bağlamda Nova servisi görülmedi. Kurulum Compose projesindeki mevcut imajları kullandı. On çalışan sayımı Odoo'nun varsayılan yönetici çalışanı hariç senaryo kayıtlarına aittir. Ham günlükler ve yedek yerelde saklanır.
+
+## 19 Aralık 2026 - İş Paketi 1 eklentileri (yeni sonuçlar)
+
+| Test | Durum |
+|---|---|
+| Python AST ve Bash sözdizimi | PASS |
+| 6 departman, 10 çalışan ve 10 rol tanımı tutarlılığı | PASS |
+| Geçici parola dosyası üretimi, 0600 ve tekrar kullanım | PASS |
+| Sembolik bağlantı parola dosyası reddi | PASS |
+| Yerel yapılandırma ve .gitignore | PASS |
+| Docker/Compose, HTTP ve PostgreSQL yeniden canlı kontrolü | BEKLİYOR - Docker yok |
+| 10 aktif iş kullanıcısının oluşturulması ve çalışan bağlantıları | BEKLİYOR - Odoo gerekir |
+| Rol grupları ve izinli/yasak model oluşturma ACL kontrolleri | BEKLİYOR - Odoo gerekir |
+| Modül ilişkileri ve organizasyonun canlı doğrulanması | BEKLİYOR - Odoo gerekir |
+| Yeni yedek ve izole iş paketi 1 restore | BEKLİYOR - Docker gerekir |
+| Yeni gerçek Odoo kullanıcı/rol ekranları | BEKLİYOR - Odoo gerekir |
+
+Test komutu: python3 tests/test_person1_static.py (5 test, OK). Yukarıdaki 30 Kasım kayıtları tarihsel kanıttır; yeni yetki testleri değildir.

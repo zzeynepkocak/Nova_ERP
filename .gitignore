@@ -1,5 +1,6 @@
 .env
 .nova.lock
+.nova-users.json
 __pycache__/
 logs/*
 backups/*

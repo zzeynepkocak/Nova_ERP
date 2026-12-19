@@ -23,3 +23,16 @@ Kurulum ve kabul tamamlandı. Odoo ve PostgreSQL sağlıklı, Odoo HTTP 200. İl
 CRM 1 | Satış S00002 | Üretim WH/MO/00001 | Sevkiyat WH/OUT/00001. Model kimlikleri: CRM 1, satış 2, üretim 1, sevkiyat 2.
 
 Canlı sonuçlar ve ekranlar PDF, DOCX, 14 slaytlık PPTX ve teslim arşivine işlendi.
+
+## 19 Aralık 2026 - İş Paketi 1 genişletmesi
+
+- [x] Mevcut 6 departman ve 10 çalışan tanımlarının bağımsız İK fonksiyonuna ayrılması.
+- [x] 10 kurgu iş kullanıcısı, görev temelli Odoo grupları ve çalışan/hesap ilişkisinin otomasyonu.
+- [x] Rastgele yerel demo parolaları ve 0600 izin denetimi.
+- [x] Birinci iş paketine özel kabul betiği ve izole geri yükleme modu.
+- [x] Yerel 5 statik test (hepsi başarılı).
+- [x] Ayrı teknik kılavuz ve rapor.
+- [ ] Hedef bilgisayarda yeni kullanıcıların ORM oluşturma ve ACL kabul testleri.
+- [ ] Hedef bilgisayarda yeni yedeğin izole geri yüklemesi ve gerçek kullanıcı/hiyerarşi ekranlarının alınması.
+
+Bu oturumda Docker çalıştırılabilir dosyası bulunmadı. 30 Kasım'daki tarihsel canlı sonuçlar değiştirilmedi.

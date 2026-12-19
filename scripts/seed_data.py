@@ -55,7 +55,8 @@ def stock(product, location):
     return product.with_context(location=location.id).qty_available
 
 
-def seed():
+def seed_company_hr():
+    """Create or reconcile only company, HR organization and workflow admin."""
     company = env.ref("base.main_company")
     if company.name not in ("My Company", COMPANY):
         raise ValueError("Nova için ayrılmış veritabanı gerekiyor.")
@@ -66,6 +67,7 @@ def seed():
                    "email": "info@novamobilya.example"})
     departments = [get_or_create("hr.department", {"name": name, "company_id": company.id})
                    for name in DEPARTMENTS]
+    departments[0].parent_id = False
     for department in departments[1:]:
         department.parent_id = departments[0]
     staff = []
@@ -73,9 +75,10 @@ def seed():
         department = departments[index]
         job = get_or_create("hr.job", {"name": title, "department_id": department.id,
                                       "company_id": company.id})
-        employee = get_or_create("hr.employee", {"name": name, "company_id": company.id},
-                                 {"department_id": department.id, "job_id": job.id,
-                                  "parent_id": staff[manager].id if manager is not None else False})
+        values = {"department_id": department.id, "job_id": job.id,
+                  "parent_id": staff[manager].id if manager is not None else False}
+        employee = get_or_create("hr.employee", {"name": name, "company_id": company.id}, values)
+        employee.write(values)
         staff.append(employee)
     for department, employee in zip(departments, staff[:6]):
         department.manager_id = employee
@@ -85,6 +88,11 @@ def seed():
               "hr.group_hr_manager", "purchase.group_purchase_manager",
               "stock.group_adv_location", "sales_team.group_sale_manager")
     admin.write({"groups_id": [Command.link(env.ref(group).id) for group in groups]})
+    return company, departments, staff, admin
+
+
+def seed():
+    company, departments, staff, admin = seed_company_hr()
     wh = warehouse(company)
     mto = env.ref("stock.route_warehouse0_mto")
     mto.active = True
