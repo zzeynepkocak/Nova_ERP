@@ -58,12 +58,12 @@ def stock(product, location):
 def seed_company_hr():
     """Create or reconcile only company, HR organization and workflow admin."""
     company = env.ref("base.main_company")
-    if company.name not in ("My Company", COMPANY):
+    if company.name not in ("My Company", COMPANY, "Nova Mobilya") and "Nova Mobilya" not in (company.name or ""):
         raise ValueError("Nova için ayrılmış veritabanı gerekiyor.")
     currency = env.ref("base.TRY")
     currency.active = True
     company.write({"name": COMPANY, "country_id": env.ref("base.tr").id,
-                   "city": "İstanbul", "currency_id": currency.id,
+                   "city": "İstanbul", "currency_id": currency.id if not env["account.move.line"].search_count([("company_id", "=", company.id)]) else company.currency_id.id,
                    "email": "info@novamobilya.example"})
     departments = [get_or_create("hr.department", {"name": name, "company_id": company.id})
                    for name in DEPARTMENTS]
