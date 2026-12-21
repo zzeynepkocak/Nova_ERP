@@ -45,3 +45,15 @@ Bu oturumda Docker çalıştırılabilir dosyası bulunmadı. 30 Kasım'daki tar
 - [x] `.nova-users.json` 0600 izinle oluşturuldu.
 - [x] 10 kullanıcı için XML-RPC kimlik doğrulaması geçti.
 - [x] Önceki kısa login çakışmaları için tekrar çalıştırılabilir uzlaştırma eklendi.
+
+## 21 Aralık 2026 - Kullanıcı, çalışan, müşteri ve CRM tamamlaması
+
+- [x] 10 kullanıcı ve çalışan profili canlı olarak eşleştirildi.
+- [x] Ad, e-posta, şirket, departman, pozisyon, telefon ve yönetici ilişkileri doğrulandı.
+- [x] Kullanıcı parolaları korunup değiştirilmedi.
+- [x] Beş örnek/demo müşteri kaydı doğrulandı veya mevcut kayıtlara uzlaştırıldı.
+- [x] Atlas fırsatı S00002 siparişine ve NOVA-MASA-001 ürününe bağlandı.
+- [x] Normal satış kullanıcılarının üretim oluşturma izni standart yerleşik ACL üzerinden daraltıldı.
+- [x] Genişletilmiş ORM doğrulaması 10/10 geçti.
+- [x] İş Paketi 1 ORM kabulü 105/105 geçti.
+- [x] Ana CRM–satış–üretim–sevkiyat kabulü geçti ve mevcut kayıtlar korundu.

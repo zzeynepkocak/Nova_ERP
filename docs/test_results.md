@@ -64,3 +64,21 @@ Test komutu: python3 tests/test_person1_static.py (5 test, OK). Yukarıdaki 30 K
 | Kısa login hesaplarının tam email login ile uzlaştırılması | PASS | Ahmet Yılmaz ve Elif Kaya dahil 10 hesap |
 
 Kurulum, önceki kısa login (`ahmet.yilmaz`, `elif.kaya`) nedeniyle oluşan çalışan-hesap çakışmasını gideren tekrar çalıştırılabilir eşleme ile tamamlandı.
+
+## 21 Aralık 2026 - Kullanıcı, çalışan, müşteri ve CRM tamamlaması
+
+| Test | Durum | Kanıt |
+|---|---|---|
+| 10 kullanıcı ve çalışan eşleşmesi | PASS | 10/10 canlı eşleşme |
+| Kullanıcılar doğru şirkette | PASS | Nova Mobilya Sanayi ve Ticaret Ltd. Şti. |
+| 10 çalışan ve hiyerarşi | PASS | Departman, pozisyon ve yönetici ilişkileri |
+| Görev grupları uyumlu | PASS | Standart Odoo erişim grupları |
+| Normal kullanıcılar sistem ayarlarına erişemiyor | PASS | base.group_system atanmadı |
+| Beş demo müşteri kaydı | PASS | 5/5 canlı müşteri |
+| Atlas fırsatı bağlantısı | PASS | Atlas müşteri ve fırsat eşleşti |
+| Satış siparişi bağlantısı | PASS | S00002, NOVA-MASA-001, 10 x 4500 |
+| Mevcut üretim/sevkiyat | PASS | Tamamlandı ve korundu |
+| İş Paketi 1 ORM kontrolü | PASS | 105/105 |
+| Ana CRM–satış–üretim–sevkiyat kabulü | PASS | CRM, S00002, MO ve sevkiyat bütünlüğü |
+
+Bu oturumda kullanıcı parolaları değiştirilmedi; daha önce kurulan basit demo parolaları korundu. Parolalar rapor, test çıktısı ve ekran görünümü gereksiniminde açık metin olarak kullanılmadı.

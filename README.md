@@ -52,3 +52,11 @@ backup=$(ls -t backups/nova-*.tar.gz | head -n 1)
 ```
 
 Ayrıntılar: [İş Paketi 1 teknik kılavuzu](docs/person1.md) ve [İş Paketi 1 raporu](rapor/Is_Paketi_1_Raporu.pdf). Yeni iş kullanıcıları yalnızca yerel demo ortamı içindir. .nova-users.json dosyası gizlidir; tekrar kurulum bu dosyadaki parolaları uygular. Yeni canlı testler Docker'lı hedef ortamda yapılmalıdır; önceki PDF/DOCX, sunum ve iki teslim tar.gz dosyası 30 Kasım döneminin arşividir ve yeni iş paketi değişikliklerini içermez.
+
+## 21 Aralık 2026 - Kullanıcı, çalışan, müşteri ve CRM tamamlaması
+
+Canlı Odoo veritabanında 10 iş kullanıcısı ve 10 çalışan eşleştirildi, 6 departman ve yönetici hiyerarşisi doğrulandı. Beş demo müşteri oluşturuldu veya mevcut kayıtlara uzlaştırıldı: Atlas Teknoloji A.Ş., Mavi Ofis Tasarım Ltd. Şti., Kent Mimarlık A.Ş., Ada Eğitim Kurumları ve Eksen Yazılım ve Danışmanlık Ltd. Şti.
+
+Atlas fırsatıyla S00002 satış siparişi ve `NOVA-MASA-001` ürünü birbirine bağlandı. Fırsat adı `10 Adet Nova Ahşap Çalışma Masası Siparişi`, miktar 10, birim fiyat 4.500 TL ve toplam 54.000 TL (9.000 TL KDV dahil) olarak korunuyor. Mevcut üretim, stok ve sevkiyat kayıtları bozulmadı.
+
+Tekrarlanabilir konfigürasyon: `scripts/configure_person1.py`. Ayrıntılı canlı doğrulama: `scripts/verify_person1_extended.py`. Parolalar `.nova-users.json` dosyasında tutulur ve hiçbir rapor veya ekranda açık metin olarak gösterilmez.

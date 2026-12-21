@@ -103,5 +103,20 @@ CRM fırsatı ile satış siparişi, satış siparişi ile sevkiyat, üretim ile
 ## 7. Kaynaklar
 
 - Odoo 18 resmî kullanıcı yönetimi: https://www.odoo.com/documentation/18.0/applications/general/users.html
-- Odoo 18 resmî erişim hakları: https://www.odoo.com/documentation/18.0/applications/general/users/access_rights.html
-- Mevcut Nova proje belgeleri: docs/architecture.md, docs/installation.md, docs/test_results.md.
+
+## 8. 21 Aralık 2026 kullanıcı, çalışan, müşteri ve CRM tamamlaması
+
+`scripts/configure_person1.py` mevcut kullanıcıları ve çalışanları silmeden ad, e-posta, şirket, departman, pozisyon, telefon, hiyerarşi ve CRM atamalarını uzlaştırır. `.nova-users.json` içindeki parolalar okunmaz veya değiştirilmez.
+
+Canlı veride beş demo müşteri tutulur: Atlas Teknoloji A.Ş., Mavi Ofis Tasarım Ltd. Şti., Kent Mimarlık A.Ş., Ada Eğitim Kurumları ve Eksen Yazılım ve Danışmanlık Ltd. Şti. Atlas fırsatı `10 Adet Nova Ahşap Çalışma Masası Siparişi` adıyla S00002 siparişine ve `NOVA-MASA-001` ürününün 10 adet satırına bağlanır. Satış sorumlusu Selin Yıldız, satış yöneticisi Ayşe Çelik olarak atanır.
+
+Önerilen canlı doğrulama:
+
+```bash
+./scripts/setup_person1.sh
+./tests/acceptance_person1.sh
+printf '%s\n' 'exec(compile(open("/opt/nova/verify_person1_extended.py", encoding="utf-8").read(), "/opt/nova/verify_person1_extended.py", "exec"), globals())' | docker compose exec -T odoo /entrypoint.sh odoo shell -d nova_mobilya --no-http --max-cron-threads=0
+./tests/acceptance.sh
+```
+
+Bu kapsamda müşteri portali, iç kullanıcı veya gerçek kişiye ait iletişim verisi oluşturulmaz.

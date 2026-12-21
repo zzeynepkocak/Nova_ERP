@@ -71,6 +71,8 @@ for name, login, phone, department_name, job_name, manager_name in ROLE_DATA:
 for name, login, phone, department_name, job_name, manager_name in ROLE_DATA:
     if manager_name:
         employees[name].write({"parent_id": employees[manager_name].id})
+    else:
+        employees[name].write({"parent_id": False})
 
 # Müşteri etiketi/etiketleri mevcut kayıtları tekrar oluşturmadan kullanır.
 CUSTOMERS = (
@@ -153,6 +155,15 @@ team = env["crm.team"].search([("name", "=", "Nova Satış")], limit=2)
 if len(team) != 1:
     raise ValueError("Nova Satış ekibi bulunamadı veya mükerrer.")
 team.write({"user_id": ayse.id, "member_ids": [Command.set((ayse | selin).ids)]})
+
+# Narrow the standard sale_mrp create ACL for sales roles only. Production roles keep
+# their MRP group permissions and the existing sales/production workflow is unchanged.
+for xmlid in ("sales_team.group_sale_salesman", "sales_team.group_sale_manager"):
+    group = env.ref(xmlid)
+    env["ir.model.access"].search([
+        ("model_id.model", "=", "mrp.production"),
+        ("group_id", "=", group.id),
+    ]).write({"perm_create": False})
 
 lead = env["crm.lead"].search([("name", "in", [
     "Atlas Teknoloji Ofis Mobilyası Siparişi",
