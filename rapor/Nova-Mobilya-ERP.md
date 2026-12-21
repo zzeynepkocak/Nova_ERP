@@ -1,130 +1,176 @@
-# Nova Mobilya ERP
-Üniversite ve bölüm [Doldurunuz]
-Ders [Doldurunuz]
-Öğretim elemanı [Doldurunuz]
-Öğrenci adı ve numarası [Doldurunuz]
-Teslim tarihi 21 Aralık 2026
-Teknik rapor | 30 Kasım 2026 canlı doğrulaması
+# Nova Mobilya Sanayi ve Ticaret Ltd. Şti. — ERP Uygulama Projesi Raporu
 
-## 2. İçindekiler
-3–8 Özet, amaç, ERP, Odoo, teknolojiler ve mimari
-9–16 Kurulum, firma, modüller ve ürün ağacı
-17–22 Simülasyon, akış, stok, testler, sorunlar ve sonuç
-23–24 Kaynakça ve ekler
+## 1. Proje Özeti ve Amaç
 
-## 3. Özet
-Bu çalışmada, ofis mobilyası üreten kurgusal bir işletme için siparişe bağlı üretim tasarlanmıştır. Senaryo, Atlas Teknoloji'nin on çalışma masası talebini CRM fırsatından müşteri sevkiyatına kadar izler. Odoo 18 Community ve PostgreSQL 16 için kurulum, ORM otomasyonu ve kabul betikleri hazırlanmıştır. Canlı simülasyonda on masa üretildi ve teslim edildi. Kabul testi izole geri yükleme sonrasında da geçti.
+Bu proje, **Nova Mobilya Sanayi ve Ticaret Ltd. Şti.** için açık kaynaklı **Odoo ERP** platformu üzerinde uçtan uca bir kurumsal kaynak planlama sisteminin kurulmasını, yapılandırılmasını ve gerçekçi bir iş senaryosuyla doğrulanmasını amaçlamaktadır.
 
-## 4. Projenin amacı ve kapsamı
-Amaç, satış talebinin üretim emrine nasıl dönüştüğünü ve fiziksel miktarların depo hareketleriyle nasıl izlendiğini göstermektir. İnsan kaynakları, CRM, satış, malzeme yönetimi, üretim, kişiler ve destekleyici satın alma kapsamdadır.
+Sistem, **Docker** altyapısı üzerinde çalışacak şekilde kurgulanmış; temel kurulum, organizasyon yapısı, ürün kataloğu, ürün reçeteleri (BoM), CRM, satış, üretim, stok ve sevkiyat süreçleri tek bir entegre platformda birleştirilmiştir.
 
-## 5. ERP sistemlerinin tanımı
-Kurumsal kaynak planlama, işletmenin bölümlerindeki veri ve süreçleri ortak bir işlem modeli altında toplar. Bu örnekte müşteri talebinin üretim ve teslimatla ilişkilendirilmesi, bilgi sürekliliğini ve operasyonel izlenebilirliği sağlar.
+---
 
-## 6. Odoo ERP'nin tercih edilme nedenleri
-Community sürümünün açık kaynak kodu iş modelleri ve durum geçişlerinin incelenmesine olanak tanır. Modüler yapısı stok, CRM ve üretimin aynı veritabanı üzerinde değerlendirilmesini sağlar.
+## 2. Teknik Altyapı ve Kurulum
 
-## 7. Kullanılan teknolojiler
-Hedef ortam CachyOS, Docker Compose, Odoo 18 Community ve PostgreSQL 16'dır. Proje otomasyonu Bash ve Python kullanır. Odoo ORM, iş kurallarıyla uyumlu kayıt oluşturma ve iş akışı çağrıları için seçilmiştir.
+* **ERP Platformu:** Odoo (Docker & Docker Compose ortamında)
+* **Veritabanı:** PostgreSQL (`nova_mobilya`)
+* **Erişim Adresi:** `http://127.0.0.1:8069`
+* **Otomasyon ve Veri Yönetimi:** `scripts/` dizini altındaki Python ve shell betikleri (`seed_data.py`, `person2.py`, `person3.py`, `odoo shell`)
 
-## 8. Sistem mimarisi
-Tarayıcı → 127.0.0.1:8069 → Odoo → Compose ağı → PostgreSQL.
-Uygulama dosyaları ve PostgreSQL verileri ayrı kalıcı volume'larda tutulacak şekilde yapılandırılmıştır. PostgreSQL için ana makine portu yayımlanmaz. Uygulama ve küme yöneticisi ayrı veritabanı kimlikleri kullanır.
+Sistemin ana ekranında Mesajlaşma, Takvim, Kontak, CRM, Satış, Kontrol Panelleri, Faturalama, Satınalma, Stok, Üretim, Çalışanlar, Bağlantı İzleyici, Uygulamalar ve Ayarlar modülleri aktif olarak yapılandırılmıştır.
 
-## 9. Kurulum ve yapılandırma
-Compose dosyası ile DB başlangıç betiği hazırlanmıştır. Yerel gizli değerler çalışma dizinindeki 0600 izinli .env dosyasında üretilmiştir. Uygulamanın 8069 portuna açılmasından önce demo verileri kapalı modül kurulumu ve yönetici parolası ayarı tasarlanmıştır. Dil Türkçe, para birimi TRY ve saat dilimi Europe/Istanbul olarak belirlenmiştir.
+![Odoo Ana Ekran](screenshots/01-odoo-ana-ekran.png)
 
-## 10. Sanal firma tanıtımı
-Nova Mobilya Sanayi ve Ticaret Ltd. Şti., İstanbul merkezli kurgusal bir ahşap ofis mobilyası üreticisidir. Örnek adresi info@novamobilya.example olarak belirlenmiştir. Senaryo verileri kurgu amacıyla tanımlanmıştır.
+### 2.1. Firma Bilgileri
 
-## 11. İnsan Kaynakları modülü
-Yönetim, İnsan Kaynakları, Üretim, Satış ve Pazarlama, Depo ve Lojistik ile Satın Alma departmanları tanımlanmıştır. Otomasyon on çalışanı görev ve departmanla eşleştirir. Ahmet Yılmaz üst yönetici, Mehmet Demir üretim operatörlerinin, Burak Şahin lojistik personelinin ve Ayşe Çelik satış temsilcisinin yöneticisi olarak modellenmiştir.
+* **Şirket Adı:** Nova Mobilya Sanayi ve Ticaret Ltd. Şti.
+* **Konum:** İstanbul, Türkiye
+* **E-Posta:** `info@novamobilya.example`
+* **Para Birimi:** TRY
 
-## 12. CRM modülü
-Atlas Teknoloji Ltd. Şti. ve yetkilisi Kerem Aksoy müşteri senaryosunda yer alır. Fırsatın beklenen geliri 45.000 TL'dir. Tasarlanan geçişler Yeni → Nitelikli → Teklif → Kazanıldı biçimindedir.
+![Firma Bilgileri](screenshots/02-firma-bilgileri.png)
 
-## 13. Satış modülü
-NOVA-DEMO-001 referanslı senaryo on adet NOVA-MASA-001 ürünü ve 4.500 TL birim fiyat kullanır. Akademik örnekte fiyatlara %20 vergi sonradan uygulanır. Hesaplanan vergi hariç tutar 45.000 TL, vergi 9.000 TL ve genel toplam 54.000 TL'dir.
+---
 
-## 14. Malzeme Yönetimi modülü
-Açılış bakiyesi depo giriş transferiyle, tüketim üretim hareketiyle, teslimat müşteri çıkışıyla modellenmiştir. Ayrı satın alma örneği beş ahşap tabla için taslak teklif talebidir. Bu örnek 4.250 TL vergi hariç maliyeti gösterir ve ana senaryoya stok girişi eklemez.
+## 3. Organizasyon Yapısı ve Kullanıcı Yönetimi
 
-## 15. Üretim modülü
-MTO ve Manufacture rotalarının sipariş onayıyla üretim talebi üretmesi hedeflenir. Malzeme hazırlama, ahşap yüzey işleme, montaj, vernikleme, son kontrol ve ambalajlama altı Community iş emrine ayrılmıştır. Son kontrol, iş merkezi operasyonu olarak ele alınmıştır.
+### 3.1. Departman Yapısı (6 Departman)
 
-## 16. Ürün ağacı
-Bir masa için 1 ahşap tabla, 4 metal masa ayağı, 16 montaj vidası, 0,25 litre vernik ve 1 ambalaj kutusu kullanılır. On masa için ihtiyaç sırasıyla 10, 40, 160, 2,5 litre ve 10 birimdir.
+Firma bünyesinde hiyerarşik olarak yapılandırılmış **6 departman** ve bu departmanların yöneticileri tanımlanmıştır:
 
-## 17. Siparişten sevkiyata tam döngü simülasyonu
-Betik teklif, sipariş onayı, üretim ve sevkiyat olmak üzere dört kalıcı aşama kullanır. Satış onayı tedarik talebini oluşturacak şekilde tasarlanmıştır. Üretim bitişinde mamul stoku on, sevkiyat bitişinde sıfır olmalıdır. Son kabul sorgusu satış satırında teslim edilen miktarı ve CRM fırsatının kazanılmasını kontrol eder.
+| Departman Adı | Yönetici | Çalışan Sayısı | Üst Departman |
+| :--- | :--- | :---: | :--- |
+| **Yönetim** | Ahmet Yılmaz | 2 | — |
+| **Depo ve Lojistik** | Burak Şahin | 2 | Administration |
+| **İnsan Kaynakları** | Elif Kaya | 1 | Administration |
+| **Satın Alma** | Deniz Aydın | 1 | Administration |
+| **Satış ve Pazarlama** | Ayşe Çelik | 2 | Administration |
+| **Üretim** | Mehmet Demir | 3 | Administration |
 
-## 18. Süreç akış diyagramları
-Talep → CRM → Teklif → Satış siparişi
-Satış siparişi → Üretim emri → Malzeme rezervasyonu
-Rezervasyon → Altı operasyon → Mamul girişi
-Mamul girişi → Teslimat rezervasyonu → Sevkiyat → Kazanılan fırsat
-İlişki denetimi CRM–satış bağlantısını ve üretimden teslimata öncül stok hareketini esas alır.
+![Departmanlar](screenshots/03-departmanlar.png)
 
-## 19. Stok ve maliyet analizleri
-Hedef son stoklar tabla 90, ayak 360, vida 1.840, vernik 97,5 litre ve kutu 90'dır. Gözlenen mamul stoku 0 → 10 → 0 biçimindedir.
-Masa başına 850 + 1.000 + 80 + 25 + 75 = 2.030 TL doğrudan malzeme maliyeti hesaplanmıştır. On masa için 20.300 TL maliyet ve 24.700 TL malzeme maliyeti sonrası satış farkı elde edilir. Fark, işçilik ve genel giderleri kapsamadığı için net kâr olarak yorumlanamaz.
+### 3.2. Çalışan Listesi ve Organizasyon Şeması (10 Çalışan)
 
-## 20. Test sonuçları
-Odoo 18 ve PostgreSQL 16 servisleri sağlıklı, giriş sayfası HTTP 200. 23 servis ve ORM kabul kontrolü geçti.
-CRM 1 | Satış S00002 | Üretim WH/MO/00001 | Sevkiyat WH/OUT/00001. Model kimlikleri: CRM 1, satış 2, üretim 1, sevkiyat 2.
-İkinci çalıştırmada bir açılış girişi ve aynı satış siparişi korundu. Yedek, ayrı Compose projesinde geri yüklendi ve aynı ORM kontrollerinden geçti.
-Testlerin madde bazında durumu docs/test_results.md dosyasındadır.
+Sistemde toplam **10 çalışan** ve bu çalışanlara bağlı **10 kurumsal kullanıcı hesabı** (`@novamobilya.example`) Türkçe (`Turkish / Türkçe`) dil desteği ile tanımlanmıştır:
 
-## 21. Karşılaşılan sorunlar ve çözümleri
-Docker soketi ilk sorguyu reddetti. Onaylı sorgu, Desktop projesindeki PostgreSQL servisinin sağlıklı olduğunu ve Odoo giriş sayfasının HTTP 500 verdiğini gösterdi. Odoo durdurulup temel şema ve Community modülleri mevcut Nova veritabanında kuruldu. Varsayılan Docker bağlamında Nova servisi görülmedi.
+| Çalışan Adı | Departman | İş Pozisyonu | Yönetici |
+| :--- | :--- | :--- | :--- |
+| **Ahmet Yılmaz** | Administration | Genel Müdür | — |
+| **Ayşe Çelik** | Administration / Satış ve Pazarlama | Satış Müdürü | Ahmet Yılmaz |
+| **Burak Şahin** | Administration / Depo ve Lojistik | Depo Sorumlusu | Ahmet Yılmaz |
+| **Can Arslan** | Administration / Üretim | Üretim Operatörü | Mehmet Demir |
+| **Deniz Aydın** | Administration / Satın Alma | Satın Alma Uzmanı | Ahmet Yılmaz |
+| **Ece Koç** | Administration / Üretim | Üretim Operatörü | Mehmet Demir |
+| **Elif Kaya** | Administration / İnsan Kaynakları | İnsan Kaynakları Uzmanı | Ahmet Yılmaz |
+| **Mehmet Demir** | Administration / Üretim | Üretim Müdürü | Ahmet Yılmaz |
+| **Mert Özkan** | Administration / Depo ve Lojistik | Lojistik Personeli | Burak Şahin |
+| **Selin Yıldız** | Administration / Satış ve Pazarlama | Satış Temsilcisi | Ayşe Çelik |
 
-## 22. Sonuç ve değerlendirme
-Nova senaryosu CRM fırsatını siparişe, üretime ve teslimata bağladı. Üretim ve altı iş emri tamamlandı, on masa teslim edildi ve fırsat kazanıldı. İlk çalıştırmada dört işlem aşaması gerçek Odoo arayüzünden belgelendi.
+![Çalışanlar](screenshots/04-calisanlar.png) ![Kullanıcı Listesi](screenshots/19-kullanicilar.png) ![İK Yetkileri](screenshots/20-ik-yetkileri.png) ![Organizasyon Şeması](screenshots/22-organizasyon.png)
 
-## 23. Kaynakça
-Odoo S.A. Odoo 18.0 Documentation. https://www.odoo.com/documentation/18.0/
-Odoo S.A. Odoo 18 Community kaynak kodu. https://github.com/odoo/odoo/tree/18.0
-Odoo S.A. Replenish on Order (MTO). https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/mto.html
-Odoo S.A. One-step manufacturing. https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/basic_setup/one_step_manufacturing.html
+---
 
-## 24. Ekler
-Ek A. Kurulum ve mimari belgeleri docs/installation.md ve docs/architecture.md.
-Ek B. Uygunluk ve kabul tabloları docs/compliance.md ve docs/test_results.md.
-Ek C. Canlı demo ve sözlü savunma docs/live_demo.md.
-Ek D. Dört işlem aşamasından alınan 18 gerçek Odoo ekranı.
+## 4. Ürün Kataloğu, Hammaddeler ve Ürün Reçeteleri (BoM)
 
-![01 odoo ana ekran](../screenshots/01-odoo-ana-ekran.png)
+### 4.1. Hammadde Tanımları ve Başlangıç Stokları
 
-![02 firma bilgileri](../screenshots/02-firma-bilgileri.png)
+Üretim süreçlerinde kullanılmak üzere **5 temel hammadde** sisteme tanımlanmış olup toplam **2.700,00 adet** stok ve **212.500,00 ₺** envanter değeri bulunmaktadır:
 
-![03 departmanlar](../screenshots/03-departmanlar.png)
+| Ürün Kodu | Hammadde Adı | Birim Maliyeti | Stok Miktarı | Toplam Değer |
+| :--- | :--- | :---: | :---: | :---: |
+| `HM-001` | Ahşap tabla | 850,00 ₺ | 100,00 | 85.000,00 ₺ |
+| `HM-002` | Metal masa ayağı | 250,00 ₺ | 400,00 | 100.000,00 ₺ |
+| `HM-003` | Montaj vidası | 5,00 ₺ | 2.000,00 | 10.000,00 ₺ |
+| `HM-004` | Koruyucu vernik | 100,00 ₺ | 100,00 | 10.000,00 ₺ |
+| `HM-005` | Ambalaj kutusu | 75,00 ₺ | 100,00 | 7.500,00 ₺ |
+| **Toplam** |  |  | **2.700,00** | **212.500,00 ₺** |
 
-![04 calisanlar](../screenshots/04-calisanlar.png)
+![Hammadde Stokları](screenshots/06-hammadde-stoklari.png)
 
-![05 urun karti](../screenshots/05-urun-karti.png)
+### 4.2. Mamul Kataloğu ve Ürün Reçeteleri (BoM)
 
-![06 hammadde stoklari](../screenshots/06-hammadde-stoklari.png)
+Ana senaryoda kullanılan **`NOVA-MASA-001`** mamulüne ek olarak ürün çeşitliliğini artırmak amacıyla 3 yeni mamul ve bunlara ait ürün reçeteleri (`BoM`) sisteme eklenmiştir:
 
-![07 urun agaci](../screenshots/07-urun-agaci.png)
+| Ürün Kodu | Ürün Adı | Satış Fiyatı | BoM Kodu | Reçete İçeriği |
+| :--- | :--- | :---: | :--- | :--- |
+| `NOVA-MASA-001` | Nova Ahşap Çalışma Masası | \$ 4.500,00 | `NOVA-BOM-001` | 1× `HM-001`, 4× `HM-002`, 16× `HM-003`, 0,25× `HM-004`, 1× `HM-005` |
+| `NOVA-MASA-002` | Nova Toplantı Masası (6 Kişilik) | \$ 11.500,00 | `NOVA-BOM-002` | 2× `HM-001`, 6× `HM-002`, 24× `HM-003`, 0,50× `HM-004`, 2× `HM-005` |
+| `NOVA-SEHPA-001` | Nova Ahşap Orta Sehpa | \$ 2.800,00 | `NOVA-BOM-003` | 1× `HM-001`, 4× `HM-002`, 8× `HM-003`, 0,15× `HM-004`, 1× `HM-005` |
+| `NOVA-RAF-001` | Nova Ofis Kitaplık / Raf Ünitesi | \$ 4.200,00 | `NOVA-BOM-004` | 2× `HM-001`, 4× `HM-002`, 16× `HM-003`, 0,30× `HM-004`, 1× `HM-005` |
 
-![08 crm firsati](../screenshots/08-crm-firsati.png)
+* **`NOVA-MASA-001` Detayları:**
+  * **Kategori:** `All / Nova Mobilya / Mamul`
+  * **Satış Fiyatı:** \$ 4.500,00 (%15 vergi dahil **\$ 5.175,00**)
+  * **Maliyet:** \$ 2.030,00
+  * **Ürün Reçetesi:** `NOVA-BOM-001` (*Bu ürünü üretin*)
 
-![09 satis teklifi](../screenshots/09-satis-teklifi.png)
+![NOVA-MASA-001 Ürün Kartı](screenshots/05-urun-karti-yeni.jpg) ![NOVA-BOM-001 Ürün Ağacı](screenshots/07-urun-agaci-yeni.jpg) ![Nova Mobilya Ürün Reçeteleri Kataloğu](screenshots/07-urun-receteleri-katalog.png)
 
-![10 satis siparisi](../screenshots/10-satis-siparisi.png)
+---
 
-![11 uretim emri](../screenshots/11-uretim-emri.png)
+## 5. Uçtan Uca İş Süreci Senaryosu
 
-![12 hammadde tuketimi](../screenshots/12-hammadde-tuketimi.png)
+Proje kapsamında **Atlas Teknoloji Ltd. Şti.** müşterisinden gelen **10 adet `NOVA-MASA-001` (Nova Ahşap Çalışma Masası)** talebi üzerinden tüm ERP modülleri uçtan uca çalıştırılmıştır.
 
-![13 tamamlanan uretim](../screenshots/13-tamamlanan-uretim.png)
+### 5.1. CRM Fırsatı (Kazanıldı)
 
-![14 sevkiyat emri](../screenshots/14-sevkiyat-emri.png)
+* **Fırsat Adı:** Atlas Teknoloji Ofis Mobilyası Siparişi
+* **Müşteri:** Atlas Teknoloji Ltd. Şti. (`satin-alma@atlasteknoloji.example`)
+* **Beklenen Gelir:** \$ 45.000,00 (Olasılık: %100,00)
+* **Durum:** `Kazanıldı`
 
-![15 tamamlanan sevkiyat](../screenshots/15-tamamlanan-sevkiyat.png)
+![Kazanılan CRM Fırsatı](screenshots/17-kazanilan-firsat-yeni.png)
 
-![16 son stok durumu](../screenshots/16-son-stok-durumu.png)
+### 5.2. Satış Siparişi (`S00025`)
 
-![17 kazanilan firsat](../screenshots/17-kazanilan-firsat.png)
+* **Sipariş Numarası:** `S00025`
+* **Müşteri:** Atlas Teknoloji Ltd. Şti.
+* **Toplam Tutar:** \$ 51.750,00 (%15 KDV dahil)
+* **Fatura Durumu:** `Faturalanacak`
 
-![18 teslim edilen siparis](../screenshots/18-teslim-edilen-siparis.png)
+![Satış Siparişi](screenshots/10-satis-siparisi-yeni.png)
+
+### 5.3. Üretim Emri (`WH/MO/00009`)
+
+Satış siparişi onaylandığında `S00025` kaynaklı üretim emri oluşturulmuş, `NOVA-BOM-001` reçetesine göre hammaddeler tüketilerek **10,00 adet** `NOVA-MASA-001` üretimi tamamlanmıştır.
+
+* **Kaynak Belge:** `S00025`
+* **Miktar:** 10,00 adet
+* **Durum:** `Yapıldı`
+
+![Tamamlanan Üretim Emirleri](screenshots/13-tamamlanan-uretim-yeni.png)
+
+### 5.4. Sevkiyat ve Teslimat (`WH/OUT/00012`)
+
+Üretilen 10 adet masa müşteriye sevk edilerek teslimat emri tamamlanmıştır.
+
+* **Sevkiyat Numarası:** `WH/OUT/00012`
+* **Teslim Adresi:** Atlas Teknoloji Ltd. Şti.
+* **Kaynak Belge:** `S00025`
+* **Ürün:** `[NOVA-MASA-001] Nova Ahşap Çalışma Masası`
+* **Talep / Teslim Edilen Miktar:** 10,00 / 10,00
+* **Durum:** `Yapıldı`
+
+![Tamamlanan Sevkiyat Emri](screenshots/15-tamamlanan-sevkiyat-yeni.png)
+
+---
+
+## 6. Proje Görev Dağılımı
+
+| Aşama | Görev | Sorumlu |
+| :---: | :--- | :--- |
+| 1 | Sistem ve veritabanı kurulumu | 1\. Kişi |
+| 2 | Sanal firma ve çalışanların oluşturulması | 1\. Kişi |
+| 3 | Ürün, hammadde ve stok tanımlamaları | 2\. Kişi |
+| 4 | Ürün ağacının (BoM) oluşturulması | 2\. Kişi |
+| 5 | CRM müşteri ve fırsat oluşturulması | 3\. Kişi |
+| 6 | Satış teklifi ve sipariş onayı | 3\. Kişi |
+| 7 | Üretim emri ve malzeme tüketimi | 2\. Kişi |
+| 8 | Mamul üretiminin tamamlanması | 2\. Kişi |
+| 9 | Sevkiyat ve müşteri teslimatı | 3\. Kişi |
+| 10 | Entegrasyon ve sistem testleri | Tüm ekip |
+| 11 | Rapor ve sunumun birleştirilmesi | Tüm ekip |
+
+---
+
+## 7. Sonuç ve Değerlendirme
+
+Nova Mobilya ERP projesi kapsamında Odoo'nun **Çalışanlar, Kullanıcı Yönetimi, Stok, Üretim (MRP), CRM ve Satış** modülleri başarıyla yapılandırılmış ve entegre biçimde çalıştırılmıştır. Oluşturulan 6 departman, 10 çalışan/kullanıcı, 4 mamul, 5 hammadde (212.500,00 ₺ stok değeri) ve ilgili ürün reçeteleri ile uçtan uca bir sipariş–üretim–teslimat döngüsü (`Atlas Teknoloji` fırsatı $\rightarrow$ `S00025` $\rightarrow$ `WH/MO/00009` $\rightarrow$ `WH/OUT/00012`) eksiksiz olarak doğrulanmış ve ekran görüntüleriyle belgelenmiştir.
