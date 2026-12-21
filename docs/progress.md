@@ -36,3 +36,12 @@ Canlı sonuçlar ve ekranlar PDF, DOCX, 14 slaytlık PPTX ve teslim arşivine i�
 - [ ] Hedef bilgisayarda yeni yedeğin izole geri yüklemesi ve gerçek kullanıcı/hiyerarşi ekranlarının alınması.
 
 Bu oturumda Docker çalıştırılabilir dosyası bulunmadı. 30 Kasım'daki tarihsel canlı sonuçlar değiştirilmedi.
+
+## 21 Aralık 2026 - Canlı kullanıcı kurulumu
+
+- [x] GitHub `main` dalındaki güncel proje getirildi ve çalıştırıldı.
+- [x] İş Paketi 1 kurulum betiği çalıştırıldı.
+- [x] 10 iş kullanıcısının canlı Odoo hesapları oluşturuldu veya uzlaştırıldı.
+- [x] `.nova-users.json` 0600 izinle oluşturuldu.
+- [x] 10 kullanıcı için XML-RPC kimlik doğrulaması geçti.
+- [x] Önceki kısa login çakışmaları için tekrar çalıştırılabilir uzlaştırma eklendi.

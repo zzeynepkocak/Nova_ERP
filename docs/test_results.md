@@ -52,3 +52,15 @@ CRM 1 | Satış S00002 | Üretim WH/MO/00001 | Sevkiyat WH/OUT/00001. Model kiml
 | Yeni gerçek Odoo kullanıcı/rol ekranları | BEKLİYOR - Odoo gerekir |
 
 Test komutu: python3 tests/test_person1_static.py (5 test, OK). Yukarıdaki 30 Kasım kayıtları tarihsel kanıttır; yeni yetki testleri değildir.
+
+## 21 Aralık 2026 - Canlı kullanıcı kurulumu
+
+| Test | Durum | Kanıt |
+|---|---|---|
+| Docker servisleri | PASS | db ve odoo healthy |
+| .nova-users.json üretimi | PASS | 0600, 10 benzersiz kayıt |
+| 10 iş kullanıcısının canlı kurulumu | PASS | Tüm çalışan hesapları HAZIR |
+| XML-RPC kimlik doğrulaması | PASS | 10 kullanıcı için PASS |
+| Kısa login hesaplarının tam email login ile uzlaştırılması | PASS | Ahmet Yılmaz ve Elif Kaya dahil 10 hesap |
+
+Kurulum, önceki kısa login (`ahmet.yilmaz`, `elif.kaya`) nedeniyle oluşan çalışan-hesap çakışmasını gideren tekrar çalıştırılabilir eşleme ile tamamlandı.

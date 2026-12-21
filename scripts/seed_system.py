@@ -23,10 +23,16 @@ for row in roles:
     employee = staff_by_name[row["employee"]]
     login = row["login"]
     user = users.search([("login", "=", login)])
-    if len(user) > 1 or (user and (employee.user_id != user or user.name != employee.name)):
+    if len(user) > 1:
         raise ValueError(f"Mevcut kullanıcı çakışması: {login}. Yönetici incelemeli.")
-    if employee.user_id and employee.user_id != user:
+    # Older installs may contain an employee-linked account with a short login.
+    # Reconcile that account instead of creating or rejecting a duplicate.
+    if not user and employee.user_id:
+        user = employee.user_id
+    if user and employee.user_id and employee.user_id != user:
         raise ValueError(f"Çalışanın farklı bir hesabı var: {employee.name}.")
+    if user and employee.user_id and not employee.user_id.active:
+        raise ValueError(f"Çalışanın hesabı pasif: {employee.name}.")
     # Odoo expands implied app groups. No Settings or Access Rights admin group is assigned.
     values = {
         "name": employee.name, "login": login, "email": login,

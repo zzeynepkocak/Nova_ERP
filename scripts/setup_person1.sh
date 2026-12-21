@@ -10,5 +10,6 @@ if [[ ! -f .env ]]; then
 fi
 lock_project
 docker compose up -d --wait
-# Only company, employees and users are modified. No new product/order/stock records.
+# Reconciles employees, users, customers and CRM; maps the existing demo order without changing stock movements.
 python3 scripts/provision_system.py
+printf '%s\n' 'exec(compile(open("/opt/nova/configure_person1.py", encoding="utf-8").read(), "/opt/nova/configure_person1.py", "exec"), globals())' | odoo_shell

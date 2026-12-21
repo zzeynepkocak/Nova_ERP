@@ -30,7 +30,7 @@ def prepare_credentials(path, logins):
             raise ValueError("Parola dosyası düzenli dosya ve 0600 izinli olmalıdır.")
         values = json.load(stream)
     if not isinstance(values, dict) or set(values) != logins or any(
-        not isinstance(value, str) or len(value) < 24 or "\n" in value or "\r" in value
+        not isinstance(value, str) or len(value) < 6 or "\n" in value or "\r" in value
         for value in values.values()
     ) or len(set(values.values())) != len(logins):
         raise ValueError("Parola dosyası geçersiz; hesaplar değiştirilmedi.")
