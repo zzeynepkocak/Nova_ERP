@@ -58,7 +58,7 @@ Odoo: http://127.0.0.1:8069/web/login. Sistem yöneticisinin kullanıcı adı ad
 | Mert Özkan | Depo ve Lojistik | Lojistik Personeli | Burak | Envanter kullanıcısı |
 | Selin Yıldız | Satış ve Pazarlama | Satış Temsilcisi | Ayşe | CRM/Satış kullanıcısı (kendi belgeleri) |
 
-Ahmet dâhil hiçbir demo iş kullanıcısına Odoo sistem ayarları veya kullanıcı erişim yönetimi grubu atanmaz. Odoo'nun standart grupları ve onların örtük izinleri geçerlidir; örneğin üretim grubunun stok erişimleri olabilir. Bu, üretim seviyesi güvenlik denetimi veya özel kayıt kuralı tasarımı değildir. Kabul testi model düzeyinde seçilmiş izinleri denetler. Başka firmaların kayıtları, gerçek çalışanların hassas kişisel bilgileri veya gerçek altyapı bu eğitim senaryosunda kullanılmaz.
+Ahmet dâhil hiçbir demo iş kullanıcısına Odoo sistem ayarları veya kullanıcı erişim yönetimi grubu atanmaz. Standart uygulama gruplarına ek olarak `addons/nova_role_dashboard` rol başlangıç ekranları ve sunucu tarafı atama kontrolleri sağlar. Üretim personeli yalnız kendisine atanmış iş emirlerini, depo personeli yalnız kendisine atanmış transferleri görebilir; satış temsilcisinin müşteri portföyü sınırlandırılır. Ayrıntılı güvenlik modeli ve canlı testler [rol çalışma alanları kılavuzunda](role_dashboards.md) bulunur. Bu yerel demo, kurumsal kimlik yönetimi veya internet yayını kapsamı değildir.
 
 ```mermaid
 flowchart TD
@@ -98,7 +98,7 @@ CRM fırsatı ile satış siparişi, satış siparişi ile sevkiyat, üretim ile
 
 ## 6. Doğrulama durumu
 
-19 Aralık'ta bu çalışma ortamında Docker CLI/daemon bulunmadı; yeni Odoo hesapları, ACL ve geri yükleme canlı çalıştırılamadı. Beş yerel statik test başarılıdır. Python AST, Bash sözdizimi, rol listesi, parola dosyası (geçici dizin), Git dışlama ve yerel yapılandırma kontrolleri geçti. Odoo 18 üzerindeki XML grup kimlikleri ve ACL davranışları çalışan sistemde test tarafından doğrulanmalıdır. Başarısız bir test varsa logu inceleyin ve etkilenen rolü düzeltmeden başarı olarak raporlamayın. Tarihsel kayıt ve yeni kabul farklıdır.
+21 Aralık 2026'da Odoo 18.0 / PostgreSQL 16 canlı ortamında 10 kullanıcı, çalışan bağlantıları, departman, pozisyon ve yönetici hiyerarşisi salt okunur kontrol edildi; mevcut kabul testi 105/105 ORM kontrolü geçti. Rol panellerinin yeni canlı kabul sonuçları `docs/test_results.md` içinde ayrıca raporlanır. Odoo içinde bulunmayan izin modeli ve boş satın alma sipariş tablosu varmış gibi gösterilmez. Her canlı kullanıcı girişi ve yetki testi kullanıcı bazında PASS/FAIL kaydedilir.
 
 ## 7. Kaynaklar
 

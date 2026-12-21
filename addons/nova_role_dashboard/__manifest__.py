@@ -1,0 +1,35 @@
+{
+    "name": "Nova Role Workspaces",
+    "summary": "Role-based home dashboards for Nova Mobilya employees",
+    "version": "18.0.1.0.0",
+    "category": "Productivity",
+    "license": "LGPL-3",
+    "depends": [
+        "web",
+        "contacts",
+        "crm",
+        "sale_management",
+        "stock",
+        "mrp",
+        "purchase",
+        "hr",
+        "spreadsheet_dashboard_sale",
+    ],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "views/dashboard_menus.xml",
+        "views/workorder_views.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "nova_role_dashboard/static/src/js/dashboard.js",
+            "nova_role_dashboard/static/src/xml/dashboard.xml",
+            "nova_role_dashboard/static/src/scss/dashboard.scss",
+        ],
+    },
+    "post_init_hook": "post_init_hook",
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

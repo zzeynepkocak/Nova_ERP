@@ -1,0 +1,15 @@
+<odoo>
+    <record id="view_workorder_form_nova_assignment" model="ir.ui.view">
+        <field name="name">mrp.workorder.form.nova.assignment</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_form_view_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='workcenter_id'][1]" position="after">
+                <field name="nova_assigned_user_id"
+                       string="Atanmış Üretim Personeli"
+                       groups="mrp.group_mrp_manager"
+                       domain="[('share', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

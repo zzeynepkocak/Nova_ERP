@@ -1,0 +1,36 @@
+<odoo>
+    <record id="action_nova_role_dashboard" model="ir.actions.client">
+        <field name="name">Nova Çalışma Alanı</field>
+        <field name="tag">nova_role_dashboard.main</field>
+    </record>
+
+    <menuitem id="menu_nova_dashboard_root" name="Nova Çalışma Alanı"
+              sequence="1" groups="base.group_user"/>
+    <menuitem id="menu_nova_dashboard_general" name="Genel Müdür Paneli"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="1" groups="group_nova_general_manager"/>
+    <menuitem id="menu_nova_dashboard_hr" name="İnsan Kaynakları Paneli"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="2" groups="group_nova_hr_manager"/>
+    <menuitem id="menu_nova_dashboard_mrp_manager" name="Üretim Yönetim Paneli"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="3" groups="group_nova_mrp_manager"/>
+    <menuitem id="menu_nova_dashboard_sales" name="Satış Paneli"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="4" groups="group_nova_sales_manager"/>
+    <menuitem id="menu_nova_dashboard_stock_manager" name="Depo Yönetim Paneli"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="5" groups="group_nova_stock_manager"/>
+    <menuitem id="menu_nova_dashboard_purchase" name="Satın Alma Paneli"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="6" groups="group_nova_purchase_user"/>
+    <menuitem id="menu_nova_dashboard_mrp_operator" name="Atanmış Üretim İşlerim"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="7" groups="group_nova_mrp_operator"/>
+    <menuitem id="menu_nova_dashboard_stock_operator" name="Atanmış Depo İşlerim"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="8" groups="group_nova_stock_operator"/>
+    <menuitem id="menu_nova_dashboard_salesperson" name="Satış Çalışma Alanım"
+              parent="menu_nova_dashboard_root" action="action_nova_role_dashboard"
+              sequence="9" groups="group_nova_salesperson"/>
+</odoo>

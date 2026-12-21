@@ -1,0 +1,201 @@
+.o_nova_dashboard {
+    min-height: 100%;
+    padding: clamp(1.25rem, 3vw, 2.75rem);
+    color: #202a32;
+    background: #f5f7f5;
+
+    &__header,
+    &__section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+    &__header {
+        max-width: 1440px;
+        margin: 0 auto 2.5rem;
+        padding: 1.75rem 2rem;
+        color: #fff;
+        border-radius: 18px;
+        background: linear-gradient(118deg, #173e35 0%, #286b55 62%, #b1814b 150%);
+        box-shadow: 0 14px 35px rgba(27, 62, 52, 0.14);
+    }
+
+    &__header h1 {
+        margin: 0.4rem 0;
+        color: inherit;
+        font-size: clamp(1.65rem, 3vw, 2.35rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+    }
+
+    &__eyebrow {
+        color: #a7cfb9;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+    }
+
+    &__welcome {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.78);
+    }
+
+    &__mark {
+        display: grid;
+        width: 58px;
+        height: 58px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 16px;
+        color: #f2d5a5;
+        font-family: Georgia, serif;
+        font-size: 2rem;
+    }
+
+    &__section {
+        max-width: 1440px;
+        margin: 0 auto 2.25rem;
+    }
+
+    &__section-title {
+        margin-bottom: 1rem;
+    }
+
+    &__section-title h2 {
+        margin: 0.3rem 0 0;
+        color: #263630;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+
+    &__live {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #64736c;
+        font-size: 0.82rem;
+    }
+
+    &__live i {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: #53a67a;
+        box-shadow: 0 0 0 4px rgba(83, 166, 122, 0.13);
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+        gap: 1rem;
+    }
+
+    &__card {
+        display: flex;
+        min-height: 168px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.15rem;
+        border: 1px solid #e6ebe7;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(29, 48, 39, 0.035);
+        text-align: left;
+        transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+
+        &:hover,
+        &:focus-visible {
+            transform: translateY(-2px);
+            border-color: #9dc3ae;
+            box-shadow: 0 10px 24px rgba(29, 73, 54, 0.1);
+            outline: none;
+        }
+    }
+
+    &__card-icon {
+        display: grid;
+        width: 2.35rem;
+        height: 2.35rem;
+        margin-bottom: 0.75rem;
+        place-items: center;
+        border-radius: 10px;
+        color: #286b55;
+        background: #eaf3ed;
+        font-size: 1rem;
+    }
+
+    &__card-label {
+        color: #65746d;
+        font-size: 0.86rem;
+    }
+
+    &__card-value {
+        margin-top: 0.2rem;
+        color: #24352e;
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+    }
+
+    &__card-link {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        margin-top: auto;
+        padding-top: 0.8rem;
+        color: #56806c;
+        font-size: 0.76rem;
+    }
+
+    &__shortcuts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+    }
+
+    &__shortcut {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.95rem 1rem;
+        border: 1px solid #e6ebe7;
+        border-radius: 11px;
+        color: #344a3f;
+        background: #fff;
+        text-align: left;
+
+        &:hover,
+        &:focus-visible {
+            border-color: #9dc3ae;
+            color: #1c6249;
+            outline: none;
+        }
+    }
+
+    &__notice {
+        max-width: 1440px;
+        margin: auto;
+        color: #65746d;
+    }
+}
+
+@media (max-width: 640px) {
+    .o_nova_dashboard {
+        padding: 1rem;
+
+        &__header {
+            padding: 1.25rem;
+        }
+
+        &__mark {
+            width: 46px;
+            height: 46px;
+        }
+
+        &__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}

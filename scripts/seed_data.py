@@ -14,11 +14,11 @@ DEPARTMENTS = ("Yönetim", "İnsan Kaynakları", "Üretim", "Satış ve Pazarlam
                "Depo ve Lojistik", "Satın Alma")
 EMPLOYEES = (
     ("Ahmet Yılmaz", "Genel Müdür", 0, None),
-    ("Elif Kaya", "İnsan Kaynakları Uzmanı", 1, 0),
+    ("Elif Kaya", "İnsan Kaynakları Yöneticisi", 1, 0),
     ("Mehmet Demir", "Üretim Müdürü", 2, 0),
     ("Ayşe Çelik", "Satış Müdürü", 3, 0),
-    ("Burak Şahin", "Depo Sorumlusu", 4, 0),
-    ("Deniz Aydın", "Satın Alma Uzmanı", 5, 0),
+    ("Burak Şahin", "Depo Yöneticisi", 4, 0),
+    ("Deniz Aydın", "Satın Alma Sorumlusu", 5, 0),
     ("Can Arslan", "Üretim Operatörü", 2, 2),
     ("Ece Koç", "Üretim Operatörü", 2, 2),
     ("Mert Özkan", "Lojistik Personeli", 4, 4),
@@ -26,7 +26,7 @@ EMPLOYEES = (
 )
 OPERATIONS = ("Malzeme hazırlama", "Ahşap yüzey işleme", "Montaj",
               "Vernikleme", "Son kontrol", "Ambalajlama")
-LEAD = "Atlas Teknoloji Ofis Mobilyası Siparişi"
+LEAD = "10 Adet Nova Ahşap Çalışma Masası Siparişi"
 REFERENCE = "NOVA-DEMO-001"
 
 

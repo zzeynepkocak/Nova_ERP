@@ -53,6 +53,16 @@ backup=$(ls -t backups/nova-*.tar.gz | head -n 1)
 
 Ayrıntılar: [İş Paketi 1 teknik kılavuzu](docs/person1.md) ve [İş Paketi 1 raporu](rapor/Is_Paketi_1_Raporu.pdf). Yeni iş kullanıcıları yalnızca yerel demo ortamı içindir. .nova-users.json dosyası gizlidir; tekrar kurulum bu dosyadaki parolaları uygular. Yeni canlı testler Docker'lı hedef ortamda yapılmalıdır; önceki PDF/DOCX, sunum ve iki teslim tar.gz dosyası 30 Kasım döneminin arşividir ve yeni iş paketi değişikliklerini içermez.
 
+## Göreve göre kullanıcı çalışma alanları
+
+Odoo 18 üzerinde rol bazlı Türkçe ana paneller ve kayıt düzeyinde atama sınırları için [çalışma alanları ve canlı kabul kılavuzuna](docs/role_dashboards.md) bakın. Mevcut veritabanı/filestore korunarak kurulum ve 10 hesaba ayrı ayrı giriş/panel/menü testi:
+
+```bash
+./scripts/install_role_dashboard.sh
+```
+
+Eklenti `.nova-users.json` içeriğini görüntülemez ve kullanıcı parolalarını değiştirmez. Kurulum öncesinde yeni yerel yedek alır. Uygulama/ACL ve canlı doğrulama kapsamı, mevcut modül sınırlamaları ve her kullanıcının ekran görüntüsü kontrol listesi kılavuzda açıklanmıştır.
+
 ## 21 Aralık 2026 - Kullanıcı, çalışan, müşteri ve CRM tamamlaması
 
 Canlı Odoo veritabanında 10 iş kullanıcısı ve 10 çalışan eşleştirildi, 6 departman ve yönetici hiyerarşisi doğrulandı. Beş demo müşteri oluşturuldu veya mevcut kayıtlara uzlaştırıldı: Atlas Teknoloji A.Ş., Mavi Ofis Tasarım Ltd. Şti., Kent Mimarlık A.Ş., Ada Eğitim Kurumları ve Eksen Yazılım ve Danışmanlık Ltd. Şti.

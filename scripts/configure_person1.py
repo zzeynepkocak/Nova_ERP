@@ -10,11 +10,11 @@ country = env.ref("base.tr")
 
 ROLE_DATA = (
     ("Ahmet Yılmaz", "ahmet.yilmaz@novamobilya.example", "0216 555 0101", "Yönetim", "Genel Müdür", None),
-    ("Elif Kaya", "elif.kaya@novamobilya.example", "0216 555 0102", "İnsan Kaynakları", "İnsan Kaynakları Uzmanı", "Ahmet Yılmaz"),
+    ("Elif Kaya", "elif.kaya@novamobilya.example", "0216 555 0102", "İnsan Kaynakları", "İnsan Kaynakları Yöneticisi", "Ahmet Yılmaz"),
     ("Mehmet Demir", "mehmet.demir@novamobilya.example", "0216 555 0103", "Üretim", "Üretim Müdürü", "Ahmet Yılmaz"),
     ("Ayşe Çelik", "ayse.celik@novamobilya.example", "0216 555 0104", "Satış ve Pazarlama", "Satış Müdürü", "Ahmet Yılmaz"),
-    ("Burak Şahin", "burak.sahin@novamobilya.example", "0216 555 0105", "Depo ve Lojistik", "Depo Sorumlusu", "Ahmet Yılmaz"),
-    ("Deniz Aydın", "deniz.aydin@novamobilya.example", "0216 555 0106", "Satın Alma", "Satın Alma Uzmanı", "Ahmet Yılmaz"),
+    ("Burak Şahin", "burak.sahin@novamobilya.example", "0216 555 0105", "Depo ve Lojistik", "Depo Yöneticisi", "Ahmet Yılmaz"),
+    ("Deniz Aydın", "deniz.aydin@novamobilya.example", "0216 555 0106", "Satın Alma", "Satın Alma Sorumlusu", "Ahmet Yılmaz"),
     ("Can Arslan", "can.arslan@novamobilya.example", "0216 555 0107", "Üretim", "Üretim Operatörü", "Mehmet Demir"),
     ("Ece Koç", "ece.koc@novamobilya.example", "0216 555 0108", "Üretim", "Üretim Operatörü", "Mehmet Demir"),
     ("Mert Özkan", "mert.ozkan@novamobilya.example", "0216 555 0109", "Depo ve Lojistik", "Lojistik Personeli", "Burak Şahin"),
@@ -142,6 +142,7 @@ for name, short_name, contact_name, function, contact_email, phone, city, websit
         "lang": "tr_TR",
         "comment": "Yalnızca demo kullanım için örnek iletişim kişisi.",
         "active": True,
+        "user_id": selin.id if name.startswith("Atlas") or name.startswith("Mavi") else ayse.id,
     }
     if contact:
         contact.write(contact_values)

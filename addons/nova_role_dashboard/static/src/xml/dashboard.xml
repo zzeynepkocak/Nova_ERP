@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="nova_role_dashboard.Main" owl="1">
+        <main class="o_nova_dashboard">
+            <div class="o_nova_dashboard__header">
+                <div>
+                    <span class="o_nova_dashboard__eyebrow">NOVA MOBİLYA · ÇALIŞMA ALANI</span>
+                    <h1 t-esc="roleTitle"/>
+                    <p t-if="state.data" class="o_nova_dashboard__welcome">
+                        Merhaba <strong t-esc="state.data.name"/> —
+                        <span t-esc="state.data.company"/>
+                    </p>
+                </div>
+                <div class="o_nova_dashboard__mark" aria-hidden="true">N</div>
+            </div>
+
+            <div t-if="state.loading" class="o_nova_dashboard__notice">
+                Çalışma alanı yükleniyor…
+            </div>
+            <div t-elif="state.error" class="alert alert-danger" role="alert">
+                <strong>Bilgiler yüklenemedi.</strong>
+                <span t-esc="state.error"/>
+            </div>
+            <t t-elif="state.data">
+                <section class="o_nova_dashboard__section" aria-labelledby="nova-kpi-title">
+                    <div class="o_nova_dashboard__section-title">
+                        <div>
+                            <span class="o_nova_dashboard__eyebrow">CANLI GÖSTERGELER</span>
+                            <h2 id="nova-kpi-title">Operasyon özeti</h2>
+                        </div>
+                        <span class="o_nova_dashboard__live"><i/> Odoo verilerinden</span>
+                    </div>
+                    <div class="o_nova_dashboard__grid">
+                        <t t-foreach="state.data.cards" t-as="card" t-key="card.label">
+                            <button type="button" class="o_nova_dashboard__card"
+                                    t-on-click="() => this.openModel(card)"
+                                    t-att-aria-label="card.label + ': ' + formatValue(card)">
+                                <span class="o_nova_dashboard__card-icon">
+                                    <i t-att-class="'fa ' + card.icon" aria-hidden="true"/>
+                                </span>
+                                <span class="o_nova_dashboard__card-label" t-esc="card.label"/>
+                                <strong class="o_nova_dashboard__card-value" t-esc="formatValue(card)"/>
+                                <span class="o_nova_dashboard__card-link">Kayıtları aç <i class="fa fa-arrow-right"/></span>
+                            </button>
+                        </t>
+                    </div>
+                </section>
+
+                <section class="o_nova_dashboard__section" aria-labelledby="nova-shortcuts-title">
+                    <div class="o_nova_dashboard__section-title">
+                        <div>
+                            <span class="o_nova_dashboard__eyebrow">GÖREVİNİZ</span>
+                            <h2 id="nova-shortcuts-title">Hızlı erişim</h2>
+                        </div>
+                    </div>
+                    <div class="o_nova_dashboard__shortcuts">
+                        <t t-foreach="state.data.shortcuts" t-as="shortcut" t-key="shortcut.label">
+                            <button type="button" class="o_nova_dashboard__shortcut"
+                                    t-on-click="() => this.openModel(shortcut)">
+                                <span t-esc="shortcut.label"/>
+                                <i class="fa fa-chevron-right" aria-hidden="true"/>
+                            </button>
+                        </t>
+                    </div>
+                </section>
+            </t>
+        </main>
+    </t>
+</templates>
