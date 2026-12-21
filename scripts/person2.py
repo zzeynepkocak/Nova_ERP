@@ -204,12 +204,8 @@ def produce(standalone=False):
             print(f"  [ok] iş emri: {wo['name']}")
         # tüketim + üretim miktarı, ardından tamamla
         write("mrp.production", [mo], {"qty_producing": d["product_qty"]})
-        for m in raw:
-            write("stock.move", [m["id"]], {"quantity": m["product_uom_qty"], "picked": True})
-        fin = read("mrp.production", [mo], ["move_finished_ids"])[0]["move_finished_ids"]
-        write("stock.move", fin, {"quantity": d["product_qty"], "picked": True})
         res = rpc("mrp.production", "button_mark_done", [[mo]],
-                  context={"skip_immediate": True, "skip_consumption": True, "skip_backorder": True})
+                  context={"skip_consumption": True, "skip_backorder": True})
         if isinstance(res, dict):
             print("  [UYARI] sihirbaz döndü:", res.get("res_model"), "- arayüzden onaylayın")
         print("  durum:", read("mrp.production", [mo], ["state"])[0]["state"])
