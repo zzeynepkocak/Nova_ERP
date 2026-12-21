@@ -65,6 +65,38 @@ Test komutu: python3 tests/test_person1_static.py (5 test, OK). Yukarıdaki 30 K
 
 Kurulum, önceki kısa login (`ahmet.yilmaz`, `elif.kaya`) nedeniyle oluşan çalışan-hesap çakışmasını gideren tekrar çalıştırılabilir eşleme ile tamamlandı.
 
+## 21 Aralık 2026 - Göreve özel çalışma alanları
+
+Odoo 18.0 / PostgreSQL 16 canlı veritabanına `nova_role_dashboard` eklentisi eklendi. Önce mevcut yedek alındı; modül eklemeli yüklendi/güncellendi. Veritabanı veya volume silinmedi. Mevcut kullanıcılar/parolalar korunarak `.nova-users.json` içindeki mevcut parolalarla önce ve sonra giriş doğrulandı.
+
+| Kullanıcı | Odoo girişi | Rol paneli RPC | Görev menüsü | Çalışan/rol/atama | Sonuç |
+|---|---|---|---|---|---|
+| Ahmet Yılmaz | PASS | PASS — 13 gösterge | PASS | Genel Müdür; teknik sistem yöneticisi değil | PASS |
+| Elif Kaya | PASS | PASS — 4 gösterge | PASS | İK Yöneticisi | PASS |
+| Mehmet Demir | PASS | PASS — 8 gösterge | PASS | Üretim Yöneticisi | PASS |
+| Ayşe Çelik | PASS | PASS — 8 gösterge | PASS | Satış Yöneticisi | PASS |
+| Burak Şahin | PASS | PASS — 10 gösterge | PASS | Depo Yöneticisi | PASS |
+| Deniz Aydın | PASS | PASS — 7 gösterge | PASS | Satın Alma Sorumlusu | PASS |
+| Can Arslan | PASS | PASS — 6 gösterge | PASS | Kendisine atanmış 3 iş emri; Ece işleri gizli | PASS |
+| Ece Koç | PASS | PASS — 6 gösterge | PASS | Kendisine atanmış 3 iş emri; Can işleri gizli | PASS |
+| Mert Özkan | PASS | PASS — 5 gösterge | PASS | Kendisine atanmış mevcut sevkiyat | PASS |
+| Selin Yıldız | PASS | PASS — 5 gösterge | PASS | Kendi müşteri portföyü/fırsatları | PASS |
+
+| Test | Durum | Kanıt |
+|---|---|---|
+| Mevcut hesap parolalarıyla modül öncesi giriş | PASS | `tests/live_role_ui.py --auth-only`, 10/10 |
+| Mevcut veritabanı ve filestore yedeği | PASS | `backups/nova-20261221T184618112992521.tar.gz` |
+| Modül yükleme/yükseltme ve Odoo sağlığı | PASS | Eklenti installed; db/odoo healthy; HTTP 200 |
+| HR, kullanıcı, izinli/yasak ACL temel kabulü | PASS | `tests/acceptance_person1.sh`, 105/105 ORM kontrolü; 5/5 statik test |
+| Rol paneli, kullanıcı başlangıç aksiyonu ve görev grupları | PASS | `scripts/verify_role_security.py`, 60/60 canlı kontrol |
+| Ayrı kullanıcı oturumları: giriş/panel/menü | PASS | `tests/live_role_ui.py`, 10/10; hiçbir parola çıktı veya dosyaya yazılmadı |
+| Atanmış iş emri ve depo erişim sınırları | PASS | Can/Ece 3'er farklı iş emri; Mert yalnız atanan sevkiyat |
+| Yasak depo/üretim yapılandırması ve Selin portföy erişimi | PASS | Gerçek kullanıcı ORM ortamlarında AccessError/record filtreleri doğrulandı; yasak yazım test isteği rollback edildi |
+| Eski CRM → satış → üretim → sevkiyat zinciri | PASS | `tests/acceptance.sh`; CRM 1, S00002, WH/MO/00001, WH/OUT/00001 |
+| Modül sonrası yeni yedek | PASS | `backups/nova-20261221T190143344867081.tar.gz`; arşiv doğrulandı |
+
+Gerçek iş emri başlatma/tamamlama, yeni satış/satın alma belgesi, transfer doğrulama veya stok miktarı değiştirme işlemi canlı testte yapılmadı; önceki iş paketlerinin gerçek kayıtları korundu. 10 kullanıcı için yeni panel ekran görüntüleri bu oturumda çekilmedi; adlandırılmış kanıt kontrol listesi `docs/role_dashboards.md` içindedir. İzin (Time Off) modeli kurulu olmadığından izin kartı gösterilmez; mevcut satın alma siparişi sayısı 0'dır ve panel gerçek değeri gösterir.
+
 ## 21 Aralık 2026 - Kullanıcı, çalışan, müşteri ve CRM tamamlaması
 
 | Test | Durum | Kanıt |
